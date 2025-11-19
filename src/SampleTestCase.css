@@ -1,0 +1,13 @@
+.codesphere-testcase{
+    height: fit-content;
+    padding: 10px;
+    margin-bottom: 5px;
+    margin-right: 8px;
+    background-color: rgb(203, 203, 203);
+    border-radius: 20px;
+}
+
+.codesphere-title {
+  color: black;
+  font-weight: bold;
+}

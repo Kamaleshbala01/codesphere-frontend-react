@@ -1,0 +1,62 @@
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import "./Login.css";
+import { useDispatch } from "react-redux";
+import { login } from "./redux/slice/userSlice";
+import api from "./assets/api.js";
+
+export default function Login() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from?.pathname || "/";
+
+  const dispatch = useDispatch();
+
+  const handleLogin =async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await api.post("/login",{username,password});
+      if(response.status == 200) {
+        dispatch(login(response.data));
+        navigate(from,{replace : true});
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  return (
+    <div className="login-container">
+      <h2>Login</h2>
+      <form onSubmit={handleLogin} className="login-form">
+        <div className="form-group">
+          <label>Username</label>
+          <input
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            required
+            placeholder="Enter username"
+          />
+        </div>
+
+        <div className="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            placeholder="Enter password"
+          />
+        </div>
+
+        <button type="submit" className="btn-login">Login</button>
+      </form>
+    </div>
+  );
+}

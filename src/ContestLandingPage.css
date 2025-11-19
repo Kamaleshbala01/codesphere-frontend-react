@@ -1,0 +1,93 @@
+.codesphere-contest-page {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+.codesphere-contest-card {
+  max-width: 600px;
+  width: 100%;
+  background: #fff;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.codesphere-contest-card:hover {
+  transform: translateY(-3px);
+}
+
+.codesphere-contest-title {
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #222;
+  text-align: center;
+}
+
+.codesphere-contest-details {
+  background: #f8f9fa;
+  border: 1px solid #e4e4e4;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.codesphere-contest-details p {
+  margin: 8px 0;
+  color: #333;
+}
+
+.codesphere-contest-details strong {
+  color: #007bff;
+}
+
+.codesphere-contest-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.codesphere-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.codesphere-btn:hover {
+  transform: scale(1.05);
+}
+
+.codesphere-btn-blue {
+  background: #007bff;
+  color: white;
+}
+
+.codesphere-btn-blue:hover {
+  background: #0056b3;
+}
+
+.codesphere-btn-gray {
+  background: #6c757d;
+  color: white;
+}
+
+.codesphere-btn-gray:hover {
+  background: #545b62;
+}
+
+.codesphere-contest-timer {
+  font-size: 16px;
+  font-weight: bold;
+  color: #d9534f;
+  margin-top: 10px;
+}

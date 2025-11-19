@@ -1,0 +1,140 @@
+.codesphere-testcase-container{
+  height: 100%;
+  width: 100%;
+}
+.codesphere-testcase-header{
+  background-color: rgb(209, 209, 209);
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+}
+.codesphere-testcase-type-container{
+  display: flex;
+  align-items: center;
+}
+.codesphere-testcase-type{
+    cursor: pointer;
+    font-weight: bold;
+    padding: 16px 15px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+.codesphere-testcase-type.codesphere-active{
+  background-color: white;
+  transition: .6s;
+  margin-right: 5px;
+}
+.codesphere-testcase-button-container {
+  margin-top: 2px;
+  height: 40px;
+  display: flex;
+  gap: 8px;
+}
+
+/* Buttons */
+.codesphere-testcase-button {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: #fff;
+}
+
+.codesphere-testcase-button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Variants */
+.codesphere-testcase-button.codesphere-sample {
+  background: #50abd8;
+}
+
+
+.codesphere-testcase-button.codesphere-actual {
+  background: #72b900;
+}
+
+.codesphere-custom-testcase-container{
+  height: 100%;
+  width: 100%;
+}
+.codesphere-custom-textarea{
+  margin-left: 10px;
+  margin-right: 10px;
+  font-size: 15px;
+  width: 90%;
+}
+
+.codesphere-sample-testcase-container{
+  height: 100%;
+  display: flex;
+  width: 100%;
+}
+
+.codesphere-sample-testcase-title{
+  width: 20%;
+  overflow-y: scroll;
+}
+
+.codesphere-sample-testcase{
+  margin-top: 15px;
+  padding: 10px 10px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background-color: rgb(239, 238, 238);
+  cursor: pointer;
+}
+
+.codesphere-sample-testcase.codesphere-active{
+  background-color: rgb(201, 201, 201);;
+}
+
+.codesphere-testcase-field{
+  background-color: rgb(196, 196, 196);
+  padding: 20px 20px;
+  margin-right: 10px;
+  border-radius: 20px;
+}
+.codesphere-sample-testcase-details{
+  width: 80%;
+  height: 100%;
+}
+
+.codesphere-result-container {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  overflow-y: auto; /* scroll only when content overflows vertically */
+  max-height: 85%; /* set a height limit for scrolling */
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+
+.codesphere-result-testcase-title{
+  width: 28%;
+  min-width: fit-content;
+  height: fit-content;
+  margin-top: 15px;
+  margin-left: 10px;
+  padding: 10px 10px;
+  border-radius: 10px;
+  background-color: rgb(255, 175, 175);
+  cursor: pointer;
+}
+
+
+.codesphere-result-testcase-title.codesphere-pass{
+  background-color: rgb(206, 254, 163);
+}
+
+.codesphere-result-testcase-title:hover{
+  box-shadow: 2px 2px rgb(176, 176, 176);
+}
+
+
+

@@ -1,0 +1,8 @@
+.codesphere-description{
+    height: 100%;
+    padding-left: 10px;
+}
+.codesphere-description-body{
+    max-height: 90%;
+    overflow-y: scroll;
+}
