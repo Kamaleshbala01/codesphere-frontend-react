@@ -4,18 +4,16 @@ import { toast } from "react-toastify";
 export default function ClassAuditComponent({handleVoilation}) {
   const violationLock = useRef(false);
 
-  // =======  HELPER: Prevent multiple alerts in a few seconds =======
-  const triggerViolation = (msg) => {
-    if (violationLock.current) return; // block spamming
+  const triggerViolation = (type,msg) => {
+    if (violationLock.current) return;
     violationLock.current = true;
     console.log("🚨 VIOLATION:", msg);
-    handleVoilation(msg);
+    handleVoilation(type,msg);
     setTimeout(() => {
       violationLock.current = false;
     }, 3000);
   };
 
-  // ========== 1️⃣ CLASS AUDIT  (your original code improved) ==========
   useEffect(() => {
     const allowedClasses = new Set([
       "monaco-colors",
@@ -43,7 +41,7 @@ export default function ClassAuditComponent({handleVoilation}) {
           !c.startsWith("Toastify") &&
           !c.startsWith("lucide")
         ) {
-          triggerViolation(`Unknown Browser Extension Detected: ${c}`);
+          triggerViolation("AI_DETECTION",`Unknown Browser Extension Detected: ${c}`);
         }
       });
     }
@@ -59,21 +57,21 @@ export default function ClassAuditComponent({handleVoilation}) {
     return () => clearInterval(intervalId);
   }, []);
 
-  // ========== 2️⃣ TAB SWITCH + WINDOW SWITCH + MOUSE EXIT ==========
+
   useEffect(() => {
     const handleVisibility = () => {
       if (document.visibilityState === "hidden") {
-        triggerViolation("Tab Switch Detected");
+        triggerViolation("TAB_SWITCH","Tab Switch Detected");
       }
     };
 
     const handleBlur = () => {
-      triggerViolation("Browser Window Lost Focus (Alt+Tab or Desktop Switch)");
+      triggerViolation("TAB_SWITCH","Browser Window Lost Focus (Alt+Tab or Desktop Switch)");
     };
 
     const handleResize = () => {
       if (window.innerHeight < 300 || window.innerWidth < 300) {
-        triggerViolation("Window Minimized or Hidden");
+        triggerViolation("FULL_SCREEN_EXIT","Window Minimized or Hidden");
       }
     };
     document.addEventListener("visibilitychange", handleVisibility);

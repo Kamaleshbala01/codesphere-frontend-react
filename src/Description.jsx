@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react"
 import "./Description.css"
 import ReactMarkdown from "react-markdown"
 import Sample from "./SampleTestCase"
 import { useSelector } from "react-redux"
-import { useNavigate } from "react-router-dom"
 
 export default function Description(){
     const problemIndex = useSelector((state) => state.currentProblem.problemIndex);

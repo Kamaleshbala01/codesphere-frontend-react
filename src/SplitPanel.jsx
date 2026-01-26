@@ -16,6 +16,7 @@ import {  useNavigate } from "react-router-dom";
 import { setProblemIndex } from "./redux/slice/currentProblemDetailsSlice";
 import { toast } from "react-toastify";
 import ClassAuditComponent from "./ClassAuditComponent";
+import api from "./assets/api";
 
 export default function Split() {
   const [showPopup,setShowPopup] = useState(false);
@@ -24,58 +25,23 @@ export default function Split() {
   const problemCount = Array.from({ length: count }, (_, i) => i + 1);
   const contest = useSelector(state => state.contest);
   const problemIndex = useSelector((state) => state.currentProblem.problemIndex);
+  const user = useSelector((state) => state.user);
 
   const dispatch = useDispatch();
   const [isActive,setIsActive] = useState(true);
   const navigate = useNavigate();
 
-
-// const fun = () => {
-//   const allowedClasses = new Set([
-//     "monaco-colors",
-//     "enable-motion",
-//     "underline-links",
-//     "split-screen",
-//     "Toastify",
-//     "context-view",
-//     "monaco-aria-container",
-//     "monaco-alert",
-//     "monaco-status",
-//     "visible",
-//     "slider",
-//     "shadow"
-//   ]);
-
-//   function checkElementClasses(el) {
-//     if (el.closest(".split-screen")) return;
-
-//     el.classList.forEach((c) => {
-//       if (!allowedClasses.has(c) && !c.startsWith("codesphere") && !c.startsWith("monaco") && !c.startsWith("Toastify") && !c.startsWith("lucide")) {
-//         console.log("⚠️ Unknown class detected:", c, "on element:", el);
-//         toast.warn(`Unknown Extension Detected ${c}`);
-//       }
-//     });
-//   }
-
-//   function runAudit() {
-//     console.clear();
-//     console.log("🔍 Running periodic class audit...");
-//     document.querySelectorAll("*").forEach(checkElementClasses);
-//     console.log("✅ Audit finished.");
-//   }
-
-//   runAudit();
-
-//   const intervalId = setInterval(runAudit, 30 * 1000);
-//   return () => clearInterval(intervalId);
-// };
-
-// window.addEventListener("load", () => {
-//   console.log("🚀 Class audit auto-started.");
-//   fun();
-// });
-const handleVoilation = (message) =>{
-  toast.error(message);
+const handleVoilation = async(type,message) =>{
+  const response = await api.post("/voilation",{
+    "contestId": "cdb45e11-fddc-4132-bc2f-931fd69a1b36",
+    "type": type,
+    "message" : message
+  },
+ {
+    headers: {
+      Authorization: `Bearer ${user.token}`,
+    }});
+    console.log(response.data);
   navigate(-1);
 }
 
@@ -119,7 +85,7 @@ document.addEventListener("fullscreenchange", () => {
                 Stay in Fullscreen
               </button>
               <button className="codesphere-alert-popup-button-exitfullscreen" onClick={()=>{
-                handleVoilation("leaved full screen");
+                handleVoilation("FULL_SCREEN_EXIT","leaved full screen");
                 setShowPopup(false);
               }}>
                 Leave

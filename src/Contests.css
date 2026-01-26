@@ -1,0 +1,8 @@
+/* Page container */
+.contests-container {
+    padding: 24px;
+    background-color: #f1f5f9;
+    min-height: 100vh;
+}
+
+/* Card wrapper */

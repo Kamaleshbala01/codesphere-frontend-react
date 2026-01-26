@@ -1,0 +1,103 @@
+.contests-upcoming {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+}
+.contests-title {
+    padding: 10px 0 12px 10px;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #0f172a;
+    letter-spacing: 0.02em;
+}
+
+/* Table */
+.contests-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+/* Header */
+.contests-table-head {
+    background-color: #f8fafc;
+}
+
+.contests-table-head th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Body */
+.contests-table-body tr {
+    transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.contests-table-body tr:hover {
+    background-color: #f1f5f9;
+    transform: scale(1.01);
+}
+
+/* Cells */
+.contests-table-cell {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #0f172a;
+    border-top: 1px solid #e5e7eb;
+}
+
+.contests-table-cell:hover{
+    cursor: pointer;
+}
+
+/* Rounded corners */
+.contests-table-head th:first-child {
+    border-top-left-radius: 12px;
+}
+.contests-table-head th:last-child {
+    border-top-right-radius: 12px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+
+    .contests-table-head {
+        display: none;
+    }
+
+    .contests-table,
+    .contests-table-body,
+    .contests-table-row,
+    .contests-table-cell {
+        display: block;
+        width: 100%;
+    }
+
+    .contests-table-row {
+        margin-bottom: 14px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    .contests-table-cell {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border: none;
+    }
+
+    .contests-table-cell::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #64748b;
+    }
+}

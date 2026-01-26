@@ -4,11 +4,12 @@ import './App.css';
 import Login from './login';
 import Split from './SplitPanel';
 import { useSelector } from 'react-redux';
-import ContestPage from './contestLandingPage';
+import ContestPage from './ContestLandingPage';
 import ProtectedRoute from './ProtectedRoute';
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useEffect } from 'react';
+import Dashboard from './Dashboard';
 
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
     <>
     <Routes>
         <Route path='/' element = {<Login/>}/>
+        <Route path='/dashboard' element = {<Dashboard/>}/>
         <Route path='/contest/' element = {<Split/>}/>
         <Route path='/authkey/:id' element = {
           <ProtectedRoute>

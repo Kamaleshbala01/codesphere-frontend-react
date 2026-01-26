@@ -4,6 +4,7 @@ import contest from "./slice/contestSlice.js"
 import problems from "./slice/problemsSlice.js"
 import submission from "./slice/submission.js"
 import currentProblemDetails from "./slice/currentProblemDetailsSlice.js"
+import allContests from "./slice/allContest.js"
 
 
 const store = configureStore({
@@ -12,7 +13,8 @@ const store = configureStore({
         contest : contest,
         problems : problems,
         submissions : submission,
-        currentProblem : currentProblemDetails
+        currentProblem : currentProblemDetails,
+        allContests : allContests
     }
 })
 

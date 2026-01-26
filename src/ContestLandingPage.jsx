@@ -13,6 +13,7 @@ export default function ContestPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [timeLeft, setTimeLeft] = useState("");
+  const [canAttend,setCanAttend] = useState(true);
 
   const dispatch = useDispatch();
 
@@ -28,8 +29,13 @@ export default function ContestPage() {
         }
         setContest(res.data);
       } catch (err) {
-        console.error("Error fetching contest:", err);
-        setError("Failed to load contest details");
+        console.log(err.response);
+        if(err.response.status == 404){
+          setCanAttend(false);
+        }else{
+            console.error("Error fetching contest:", err);
+            setError("Failed to load contest details");
+        }
       } finally {
         setLoading(false);
       }
@@ -96,8 +102,8 @@ export default function ContestPage() {
     return text.trim();
   };
 
-  // const hasStarted = new Date() >= new Date(contest.startAt);
-  const hasStarted = true;
+  const hasStarted = new Date() >= new Date(contest.startAt);
+  // const hasStarted = true;
 
   return (
     <div className="codesphere-contest-page">
@@ -116,12 +122,16 @@ export default function ContestPage() {
         </div>
 
         <div className="codesphere-contest-actions">
-          {hasStarted ? (
-            <button
+          {hasStarted ? ( canAttend ? <button
               className="codesphere-btn codesphere-btn-blue"
               onClick={() => navigate(`/contest`)}
             >
               Start Contest
+            </button> :  <button
+              className="codesphere-btn codesphere-btn-gray"
+              onClick={() => navigate(`/contest`)}
+            >
+              voilated
             </button>
           ) : (
             <button className="codesphere-btn codesphere-btn-gray" disabled>
