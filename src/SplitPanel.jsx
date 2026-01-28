@@ -32,8 +32,10 @@ export default function Split() {
   const navigate = useNavigate();
 
 const handleVoilation = async(type,message) =>{
+  console.log("Contest Details from split pannel : ",contest);
+  
   const response = await api.post("/voilation",{
-    "contestId": "cdb45e11-fddc-4132-bc2f-931fd69a1b36",
+    "contestId": contest.id,
     "type": type,
     "message" : message
   },

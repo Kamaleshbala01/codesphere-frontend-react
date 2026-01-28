@@ -7,6 +7,7 @@ import api from "./assets/api.js";
 
 export default function Login() {
   const [username, setUsername] = useState("");
+  const [loginBtn,setLoginBtn] = useState(true);
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
@@ -15,6 +16,7 @@ export default function Login() {
   const dispatch = useDispatch();
 
   const handleLogin =async (e) => {
+    setLoginBtn(false);
     e.preventDefault();
 
     try {
@@ -24,6 +26,7 @@ export default function Login() {
         navigate(from,{replace : true});
       }
     } catch (error) {
+      setLoginBtn(true);
       console.log(error);
     }
   };
@@ -54,7 +57,7 @@ export default function Login() {
           />
         </div>
 
-        <button type="submit" className="btn-login">Login</button>
+        {loginBtn ? <button type="submit" className="btn-login">Login</button> : <div>Loading...</div>}
       </form>
     </div>
   );

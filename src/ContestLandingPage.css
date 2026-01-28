@@ -91,3 +91,63 @@
   color: #d9534f;
   margin-top: 10px;
 }
+
+
+.violation-container {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.violation-title {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.no-violation {
+  text-align: center;
+  color: green;
+  font-weight: bold;
+}
+
+.violation-list {
+  list-style: none;
+  padding: 0;
+}
+
+.violation-card {
+  background: #fff;
+  border-left: 5px solid #ff4d4f;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.violation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.violation-index {
+  font-weight: bold;
+  color: #ff4d4f;
+}
+
+.violation-type {
+  font-size: 14px;
+  background: #fff1f0;
+  color: #cf1322;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.violation-desc {
+  margin-top: 6px;
+  color: #555;
+  font-size: 14px;
+}

@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import "./ContestLandingPage.css";
 import { addContest } from "./redux/slice/contestSlice";
 import { createProblem } from "./redux/slice/problemsSlice";
+import { toast } from "react-toastify";
+import api from "./assets/api";
 
 export default function ContestPage() {
   const { id } = useParams();
@@ -13,44 +15,81 @@ export default function ContestPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [timeLeft, setTimeLeft] = useState("");
-  const [canAttend,setCanAttend] = useState(true);
+  const [canAttend, setCanAttend] = useState(true);
+  const [violation,setViolation] = useState(null);
 
   const dispatch = useDispatch();
+
+  const handleAddFullContest = async () => {
+    try {
+      const res = await axios.get(`http://localhost:8080/api/contest/${id}`);
+      if (res.status === 200) {
+        dispatch(addContest(res.data));
+        dispatch(createProblem(res.data.problems.length));
+        console.log("Contest Res :  ",res);
+        
+        return true;
+      }
+    } catch (err) {
+      if (err.response?.status === 404) {
+        setCanAttend(false);
+      } else {
+        setError("Failed to load contest details");
+      }
+    }
+    return false;
+  };
+
+  const handleIsAllowed = async () => {
+    try {
+      const res = await api.get(`voilation/canAttend/${id}`);
+      setCanAttend(res.data);
+      return true;
+    } catch {
+      toast.error("Internal Server error");
+      setCanAttend(false);
+    }
+    return false;
+  };
 
   useEffect(() => {
     const fetchContest = async () => {
       try {
-        const res = await axios.get(`http://localhost:8080/api/contest/${id}`);
-        
-        if(res.status == 200){
-          console.log(res.data);
-          dispatch(addContest(res.data));
-          dispatch(createProblem(res.data.problems.length));
+        const res = await api.get(`api/contest/skeleton/${id}`);
+        if (res.status === 200) {
+          setContest(res.data);
         }
-        setContest(res.data);
-      } catch (err) {
-        console.log(err.response);
-        if(err.response.status == 404){
-          setCanAttend(false);
-        }else{
-            console.error("Error fetching contest:", err);
-            setError("Failed to load contest details");
-        }
-      } finally {
+      } catch (error) {
+        setError("Failed to load contest");
+      }finally{
         setLoading(false);
       }
     };
 
+    const fetchViolaiton = async () => {
+      try {
+        const res = await api.get(`voilation/contest/${id}`);
+        if (res.status === 200) {
+          setViolation(res.data);
+          console.log("response for Violation : ",res);
+          
+        }
+      } catch (error) {
+        setError("Failed to load violation");
+      }
+    };
+
     fetchContest();
+    fetchViolaiton();
   }, [id]);
 
-  // countdown effect
+  // countdown timer
   useEffect(() => {
     if (!contest) return;
 
     const updateTimer = () => {
-      const now = new Date().getTime();
-      const start = new Date(contest.startAt).getTime();
+      const now = Date.now();
+      const start = new Date(contest.startDate || now).getTime();
       const diff = start - now;
 
       if (diff <= 0) {
@@ -58,17 +97,16 @@ export default function ContestPage() {
         return;
       }
 
-      const hours = Math.floor(diff / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      const h = Math.floor(diff / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
 
-      setTimeLeft(`${hours}h ${minutes}m ${seconds}s`);
+      setTimeLeft(`${h}h ${m}m ${s}s`);
     };
 
-    updateTimer(); // run immediately
-    const timerId = setInterval(updateTimer, 1000);
-
-    return () => clearInterval(timerId);
+    updateTimer();
+    const timer = setInterval(updateTimer, 1000);
+    return () => clearInterval(timer);
   }, [contest]);
 
   if (loading) {
@@ -87,23 +125,17 @@ export default function ContestPage() {
     );
   }
 
-  // Convert ISO time into readable local format
-  const startTime = new Date(contest.startAt).toLocaleString();
-  const endTime = new Date(contest.endAt).toLocaleString();
+  const now = new Date();
+  const startDate = new Date(contest.startDate);
+  const endDate = new Date(
+    now.getTime() + 10 * 60 * 1000
+  );
 
-  const formatDuration = (isoDuration) => {
-    const match = isoDuration.match(/PT(\d+)H?(\d*)M?/);
-    if (!match) return isoDuration;
-    const hours = match[1] ? parseInt(match[1]) : 0;
-    const minutes = match[2] ? parseInt(match[2]) : 0;
-    let text = "";
-    if (hours > 0) text += `${hours} hr `;
-    if (minutes > 0) text += `${minutes} min`;
-    return text.trim();
-  };
+  const hasStarted = now >= startDate;
+  const hasEnded = now >= endDate;
 
-  const hasStarted = new Date() >= new Date(contest.startAt);
-  // const hasStarted = true;
+  const startTime = startDate.toLocaleString();
+  const endTime = endDate.toLocaleString();
 
   return (
     <div className="codesphere-contest-page">
@@ -113,36 +145,79 @@ export default function ContestPage() {
         <div className="codesphere-contest-details">
           <p><strong>🕒 Start:</strong> {startTime}</p>
           <p><strong>⏳ End:</strong> {endTime}</p>
-          <p><strong>⏱ Duration:</strong> {formatDuration(contest.duration)}</p>
-          {!hasStarted && (
+          <p><strong>⏱ Duration:</strong> {contest.duration} minutes</p>
+
+          {!hasStarted && !hasEnded && (
             <p className="codesphere-contest-timer">
               <strong>⏳ Starts in:</strong> {timeLeft}
+            </p>
+          )}
+
+          {hasEnded && (
+            <p style={{ color: "red", fontWeight: "bold" }}>
+              ❌ Contest Ended
             </p>
           )}
         </div>
 
         <div className="codesphere-contest-actions">
-          {hasStarted ? ( canAttend ? <button
-              className="codesphere-btn codesphere-btn-blue"
-              onClick={() => navigate(`/contest`)}
-            >
-              Start Contest
-            </button> :  <button
-              className="codesphere-btn codesphere-btn-gray"
-              onClick={() => navigate(`/contest`)}
-            >
-              voilated
+          {hasEnded ? (
+            <button className="codesphere-btn codesphere-btn-gray" disabled>
+              Contest Ended
             </button>
+          ) : hasStarted ? (
+            canAttend ? (
+              <button
+                className="codesphere-btn codesphere-btn-blue"
+                onClick={ async() => {
+                  if(await handleIsAllowed() && await handleAddFullContest()) navigate("/contest");
+                }}
+              >
+                Start Contest
+              </button>
+            ) : (
+              <button
+                className="codesphere-btn codesphere-btn-gray"
+                onClick={() => toast.error("Not allowed!")}
+              >
+                Violated
+              </button>
+            )
           ) : (
             <button className="codesphere-btn codesphere-btn-gray" disabled>
               Contest Not Started
             </button>
           )}
-          <button className="codesphere-btn codesphere-btn-gray" onClick={() => navigate(-1)}>
+
+          <button
+            className="codesphere-btn codesphere-btn-gray"
+            onClick={() => navigate(-1)}
+          >
             Back
           </button>
         </div>
-      </div>
-    </div>
+        {violation !== null && violation != ''?  
+        <div className="violation-container">
+            <h2 className="violation-title">Contest Violations</h2>
+              <ul className="violation-list">
+                {violation.violationDetails?.map((violation, index) => (
+                  <li key={violation.id} className="violation-card">
+                    <div className="violation-header">
+                      <span className="violation-index">#{index + 1}</span>
+                      <span className="violation-type">
+                        {violation.violationType.replaceAll("_", " ")}
+                      </span>
+                    </div>
+                    <p className="violation-desc">{violation.description}</p>
+                  </li>
+                ))}
+              </ul>
+        </div> 
+          : 
+          <></>}
+
+
+            </div>
+          </div>
   );
 }
